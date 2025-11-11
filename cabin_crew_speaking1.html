@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>English course for flight attendants</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root{
+      --bg1:#0b2349;      /* deep aviation blue */
+      --bg2:#0f5a9c;      /* sky blue */
+      --accent:#ffd166;   /* safety yellow */
+      --glass: rgba(255,255,255,.12);
+      --text:#f5f8ff;
+      --muted:#d6e4ff;
+    }
+
+    *{ box-sizing:border-box; }
+
+    body{
+      margin:0;
+      font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 80% -10%, rgba(255,255,255,.15), transparent 60%),
+        linear-gradient(160deg,var(--bg1),var(--bg2));
+      min-height:100vh;
+    }
+
+    header{
+      position:sticky; top:0; z-index:9;
+      background:linear-gradient( to right, rgba(11,35,73,.8), rgba(15,90,156,.6) );
+      backdrop-filter: blur(6px);
+      border-bottom:1px solid rgba(255,255,255,.15);
+    }
+
+    .nav{
+      max-width:1100px; margin:auto; padding:14px 20px;
+      display:flex; align-items:center; justify-content:space-between;
+    }
+    .brand{
+      font-weight:700; letter-spacing:.5px; display:flex; gap:10px; align-items:center;
+    }
+    .brand .logo{
+      width:36px; height:36px; border-radius:50%;
+      display:grid; place-items:center; font-size:18px; background:var(--glass); 
+      border:1px solid rgba(255,255,255,.2);
+    }
+
+    .hero{
+      max-width:900px; margin:42px auto 20px; padding:0 20px;
+      text-align:center;
+      display:grid; gap:18px; justify-items:center;
+    }
+    .hero h1{
+      margin:0 0 8px; font-size:clamp(26px, 3.5vw, 40px);
+      line-height:1.15; font-weight:700;
+    }
+    .hero p{
+      margin:0 0 18px; color:var(--muted);
+    }
+    .cta-row{ display:flex; gap:14px; flex-wrap:wrap; justify-content:center; }
+
+    .btn{
+      appearance:none; border:0; cursor:pointer; border-radius:12px;
+      padding:16px 22px; font-weight:600; letter-spacing:.2px;
+      transition: transform .15s ease, box-shadow .15s ease, background .2s ease;
+      box-shadow: 0 10px 24px rgba(0,0,0,.18);
+    }
+    .btn-primary{
+      color:#08223e; background:var(--accent);
+    }
+    .btn-primary:hover{ transform: translateY(-2px); }
+
+    .plane-card{
+      background:var(--glass); border:1px solid rgba(255,255,255,.2);
+      border-radius:16px; padding:18px; text-align:center;
+      backdrop-filter: blur(8px);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.06), 0 10px 30px rgba(0,0,0,.2);
+      animation: floatY 6s ease-in-out infinite;
+      max-width:520px;
+    }
+    @keyframes floatY{
+      0%,100%{ transform: translateY(0)}
+      50%{ transform: translateY(-6px)}
+    }
+
+    /* Modal */
+    .modal{
+      position:fixed; inset:0; display:none; place-items:center; padding:22px;
+      background:rgba(2,10,20,.6); backdrop-filter: blur(6px);
+      z-index:99;
+    }
+    .modal.open{ display:grid; }
+    .modal-card{
+      max-width:760px; width:100%;
+      background:linear-gradient(180deg, rgba(11,35,73,.96), rgba(15,90,156,.92));
+      color:var(--text);
+      border:1px solid rgba(255,255,255,.25); border-radius:18px;
+      padding:22px 22px 18px;
+      box-shadow: 0 28px 60px rgba(0,0,0,.45);
+      animation: pop .15s ease both;
+    }
+    @keyframes pop{ from{ transform: scale(.96); opacity:0 } to{ transform: scale(1); opacity:1 } }
+    .modal header{ position:relative; background:transparent; border:0; }
+    .close{
+      position:absolute; right:10px; top:10px;
+      background:transparent; border:1px solid rgba(255,255,255,.35);
+      color:#fff; border-radius:10px; padding:6px 10px; cursor:pointer;
+    }
+    .modal h2{ margin:6px 0 4px; }
+    .modal .meta{ color:#d8e7ff; opacity:.9; margin-bottom:10px; }
+    .modal ul{ margin:10px 0 0 18px; line-height:1.6; }
+    .muted-small{ color:#cfe0ff; font-size:13px; opacity:.9; }
+
+    footer{
+      text-align:center; color:#cfe0ff; opacity:.85;
+      margin:36px 0 40px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo">✈️</div>
+        <div>English course for flight attendants</div>
+      </div>
+      <div class="muted-small">Airline English • Safety • Communication</div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Unit 1 - Speaking Test</h1>
+    <p>Click the button below to get a random speaking scenario. Stay calm, be clear, and follow procedures.</p>
+    <div class="cta-row">
+      <button class="btn btn-primary" id="randomBtn">🎯 Choose your speaking scenario</button>
+    </div>
+    <div class="plane-card">
+      <h3>Ready for Take-off</h3>
+      <p class="muted-small">Use brief, firm instructions and reassure passengers at all times.</p>
+    </div>
+  </section>
+
+  <!-- No scenario list here (as requested) -->
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-card">
+      <header class="nav" style="padding:8px 0 0">
+        <h2 id="m-title">Scenario</h2>
+        <button class="close" id="closeModal">Close ✕</button>
+      </header>
+      <div class="meta" id="m-sub"></div>
+      <div id="m-body"></div>
+    </div>
+  </div>
+
+  <footer>© English course for flight attendants — Train like you fly.</footer>
+
+  <script>
+    // --- Scenario data (3 options) ---
+    const scenarios = {
+      1: {
+        title: "🧩 Scenario 1 – Passenger Feeling Unwell",
+        sub: "Morning flight • Passenger looks pale and weak • Others are watching",
+        body: `
+          <p><strong>Passenger says:</strong> “I feel dizzy and my chest hurts.”</p>
+          <ul>
+            <li>Calm the passenger and assess the situation.</li>
+            <li>Ask short, clear questions about the symptoms.</li>
+            <li>Call for medical assistance if needed.</li>
+            <li>Report the situation to the purser or captain.</li>
+          </ul>`
+      },
+      2: {
+        title: "🧩 Scenario 2 – Smoke in the Cabin",
+        sub: "Route: To Bangkok • Smoke from rear galley • Passengers panicking",
+        body: `
+          <p><strong>Situation:</strong> You smell smoke coming from the rear galley. Passengers begin to panic.</p>
+          <ul>
+            <li>Stay calm and control the situation.</li>
+            <li>Give short, firm instructions to passengers.</li>
+            <li>Use the appropriate communication channel to report to the purser/cockpit.</li>
+            <li>Prepare the cabin for a possible emergency landing.</li>
+          </ul>`
+      },
+      3: {
+        title: "Scenario 3 – Severe Turbulence and Evacuation",
+        sub: "Flight: Ho Chi Minh City → Seoul • Severe turbulence • Possible evacuation",
+        body: `
+          <p><strong>Captain announces:</strong> “Cabin crew, prepare for possible evacuation after landing.”</p>
+          <ul>
+            <li>Instruct passengers to sit down and fasten seatbelts.</li>
+            <li>Calm nervous passengers.</li>
+            <li>Secure the cabin and galley.</li>
+            <li>When evacuation is ordered, give clear, standard commands.</li>
+          </ul>`
+      }
+    };
+
+    // --- Modal helpers ---
+    const modal = document.getElementById('modal');
+    const mTitle = document.getElementById('m-title');
+    const mSub   = document.getElementById('m-sub');
+    const mBody  = document.getElementById('m-body');
+
+    function openScenario(id){
+      const s = scenarios[id];
+      if(!s) return;
+      mTitle.textContent = s.title;
+      mSub.textContent = s.sub;
+      mBody.innerHTML = s.body;
+      modal.classList.add('open');
+    }
+
+    // Random scenario button (centered)
+    document.getElementById('randomBtn').addEventListener('click', ()=>{
+      const ids = Object.keys(scenarios);
+      const randomId = ids[Math.floor(Math.random()*ids.length)];
+      openScenario(randomId);
+    });
+
+    // Close modal (button or click outside)
+    document.getElementById('closeModal').addEventListener('click', ()=> modal.classList.remove('open'));
+    modal.addEventListener('click', (e)=>{ if(e.target === modal) modal.classList.remove('open'); });
+  </script>
+</body>
+</html>
